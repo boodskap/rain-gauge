@@ -1,0 +1,268 @@
+{
+ "model": "model.json",
+ "out": "../../docs/images",
+ "hide": [
+  "feet"
+ ],
+ "looks": {
+  "bucket": "blue",
+  "leaf_guard": "blue",
+  "tray": "teal",
+  "carrier": "grey",
+  "pole_socket": "grey",
+  "pipe": "metal",
+  "axle": "steel",
+  "magnets": "metal",
+  "reed": "orange",
+  "stop_a": "steel",
+  "stop_b": "steel",
+  "battery": "lipo",
+  "heat_switch": "cream",
+  "radio": "xiao_radio",
+  "panel": "solar_panel"
+ },
+ "cutaway": {
+  "cut": [
+   "carrier",
+   "rain_base",
+   "funnel",
+   "leaf_guard",
+   "stop_a",
+   "pole_socket",
+   "base",
+   "tray",
+   "hood",
+   "shade",
+   "spacers",
+   "wire_sleeve"
+  ],
+  "plane": {
+   "axis": "x",
+   "at": 0,
+   "remove": "-"
+  },
+  "view": [
+   -1,
+   -0.12,
+   0.25
+  ],
+  "scene": [
+   {
+    "name": "ground",
+    "box": [
+     190,
+     300,
+     14
+    ],
+    "at": [
+     0,
+     -50,
+     -190
+    ],
+    "look": "soil"
+   }
+  ],
+  "labels": {
+   "funnel": [
+    "Funnel",
+    "catches rain on 113 cm²"
+   ],
+   "leaf_guard": [
+    "Leaf guard",
+    "lifts out for cleaning"
+   ],
+   "bucket": [
+    "Tipping bucket",
+    "tips about every 0.2 mm"
+   ],
+   "rain_base": [
+    "Rain unit base",
+    "lets the water out below",
+    "l"
+   ],
+   "pipe": [
+    "1 inch pole",
+    "firm and upright",
+    "r"
+   ],
+   "ground": [
+    "Open ground",
+    "rim at least 30 cm above it"
+   ],
+   "panel": [
+    "Solar panel",
+    "below the rim, faces the sun"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "counts and sends"
+   ],
+   "battery": [
+    "LiPo battery",
+    "under the tray"
+   ],
+   "carrier": [
+    "Carrier plate",
+    "holds both units",
+    "l"
+   ],
+   "pole_socket": [
+    "Pole socket",
+    "one bolt through the pole",
+    "r"
+   ]
+  }
+ },
+ "exploded": {
+  "view": [
+   -1,
+   -0.45,
+   0.45
+  ],
+  "rows": [
+   [
+    "leaf_guard",
+    "panel"
+   ],
+   [
+    "funnel",
+    "shade",
+    "spacers",
+    "wire_sleeve"
+   ],
+   [
+    "bucket",
+    "axle",
+    "magnets",
+    "hood"
+   ],
+   [
+    "reed",
+    "radio"
+   ],
+   [
+    "rain_base",
+    "tray"
+   ],
+   [
+    "stop_a",
+    "stop_b",
+    "battery",
+    "heat_switch"
+   ],
+   "base",
+   "carrier",
+   "pole_socket",
+   "pipe"
+  ],
+  "labels": {
+   "leaf_guard": [
+    "Leaf guard",
+    "printed"
+   ],
+   "panel": [
+    "Solar panel",
+    "5 V, 60 mA, 68 × 37 mm"
+   ],
+   "funnel": [
+    "Funnel",
+    "printed, 120 mm mouth"
+   ],
+   "shade": [
+    "Sunshade",
+    "printed"
+   ],
+   "spacers": [
+    "Spacers and sleeve",
+    "printed, air gap for cooling"
+   ],
+   "hood": [
+    "Hood",
+    "printed"
+   ],
+   "bucket": [
+    "Tipping bucket",
+    "printed"
+   ],
+   "axle": [
+    "Axle",
+    "2 mm steel rod"
+   ],
+   "magnets": [
+    "Two magnets",
+    "5 × 3 mm"
+   ],
+   "reed": [
+    "Reed switch",
+    "2 × 14 mm glass"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262, 865 MHz"
+   ],
+   "rain_base": [
+    "Rain unit base",
+    "printed"
+   ],
+   "tray": [
+    "Tray",
+    "printed"
+   ],
+   "stop_a": [
+    "Two stop screws",
+    "M3 × 20 mm"
+   ],
+   "battery": [
+    "LiPo battery",
+    "500 mAh, protected"
+   ],
+   "heat_switch": [
+    "Heat switch",
+    "KSD9700, 40 °C, N/C"
+   ],
+   "base": [
+    "Case base",
+    "printed"
+   ],
+   "carrier": [
+    "Carrier plate",
+    "printed"
+   ],
+   "pole_socket": [
+    "Pole socket",
+    "printed"
+   ],
+   "pipe": [
+    "1 inch steel pipe",
+    "33.7 mm outside"
+   ]
+  },
+  "shift": {
+   "shade": [
+    0,
+    0,
+    62
+   ],
+   "spacers": [
+    0,
+    0,
+    48
+   ],
+   "wire_sleeve": [
+    0,
+    0,
+    48
+   ],
+   "axle": [
+    0,
+    36,
+    0
+   ],
+   "magnets": [
+    0,
+    -12,
+    0
+   ]
+  }
+ }
+}
