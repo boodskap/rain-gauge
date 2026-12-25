@@ -1,0 +1,282 @@
+# Rain Gauge
+
+A small solar rain gauge that you can print and build yourself. Rain runs through a funnel into a little bucket that tips over each time it is full, and the gauge counts the tips. It sends by LoRa to a [home receiver](https://github.com/boodskap/lora-receiver) or to a LoRaWAN gateway, and the receiver can pass the readings on to [Boodskap](https://boodskap.io), an IoT platform.
+
+![The rain gauge: a tall round funnel beside a small case with a solar panel, both on one plate over a pole](docs/images/hero.png)
+
+> [!IMPORTANT]
+> This is a proof of concept. The program compiles for the board and its arithmetic is tested on a computer, but nothing has been printed, wired, run on a real board or tried with water yet. Have someone qualified check the design and the wiring before you use it. Companies are welcome to take it further: see [To make this a product](#to-make-this-a-product).
+
+## What it does
+
+- **Rain of the last 24 hours**, how hard it rains now, and a running total, in steps of about 0.2 mm.
+- **Tells you when rain begins.** The first tip after a dry hour is sent at once, without waiting for the next report.
+- **Runs on sunlight.** The bucket needs no power, so a 500 mAh battery and a small solar panel are enough.
+- **Funnel and panel keep apart.** The panel sits beside the funnel and about 90 mm below its rim, so it should neither block rain nor splash into it.
+- **Easy to clean.** The leaf guard lifts out of the funnel, and three screws free the bucket.
+- **Two ways to send.** The [LoRa Receiver](https://github.com/boodskap/lora-receiver) or a LoRaWAN gateway. You can switch later without opening the case.
+- **Ready for a weather station.** The rain part works alone and [comes off with four screws](#using-the-rain-part-elsewhere).
+
+```mermaid
+flowchart LR
+  F[Funnel and tipping bucket] -- switch, 2 wires --> A[Solar case]
+  A -- LoRa --> R[Home receiver]
+  A -. or LoRaWAN .-> G[Gateway and network server]
+  R --> D[Display and web page]
+  R -- home Wi-Fi --> S[Boodskap]
+  G --> S
+```
+
+## Contents
+
+[How it works](#how-it-works) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Where to put it](#where-to-put-it) · [Calibration](#calibration) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery-life) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+
+## How it works
+
+![Section through the rain part, with its parts named](docs/images/inside.png)
+
+The funnel's mouth is 120 mm across, which catches 113 cm². On that area 0.2 mm of rain is 2.26 ml of water. When about that much has run into the upper half of the bucket, the bucket tips, empties that half through the slots in the floor, and brings the other half under the spout.
+
+A magnet on one end of the bucket closes a sealed reed switch while that end is down. On the other side the switch is open. So **every change of the switch is one tip**, and the program ignores the chatter of the contact for a quarter of a second. A second magnet on the other end only keeps the balance.
+
+## Parts and cost
+
+The electronics cost about **₹2,010**, plus about ₹800 for printing and assembly, so about **₹2,800** in all. Prices are before delivery, seen in December 2026, so check them before you order. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) costs about ₹3,100 and serves many sensors.
+
+| Part | Qty | About ₹ |
+|---|---|---|
+| **Electronics** | | **2,009** |
+| Seeed XIAO nRF52840 with Wio-SX1262 kit, antenna included ([Robocraze](https://robocraze.com/products/seeed-studio-xiao-nrf52840-module-wio-sx1262-kit-for-meshtastic)) | 1 | 1,519 |
+| LiPo cell 503035, 3.7 V 500 mAh, with protection board (price of a similar cell) | 1 | 299 |
+| JST plug and socket with wires, 2-pin ([Probots](https://probots.co.in/jst-sm-2-pin-connector-pair-15cm-wire.html)) | 1 | 39 |
+| Solar panel, 5 V 60 mA, 68 × 37 mm ([iFuture](https://ifuturetech.org/product/0-3w-5v-60ma-solar-panel-with-wire/)) | 1 | 75 |
+| KSD9700 heat switch, 40 °C, normally closed ([iFuture](https://ifuturetech.org/product/ksd9700-250v-5a-plastic-thermostatic-temperature-switch-nc-40-c/)) | 1 | 25 |
+| 1N5819 Schottky diode ([Quartz Components](https://quartzcomponents.com/products/1n5819-shottky-barrier-diode)) | 1 | 3 |
+| 1N4733A zener diode, 5.1 V 1 W ([pack of 5](https://www.electroncomponents.com/5V1-Zener-Diode-1W-IN4733)) | 1 | 15 |
+| Reed switch, normally open, 2 × 14 mm glass ([ElectronicsComp](https://www.electronicscomp.com/white-reed-switch-y213-214mm-normal-open)). Buy a few, because the glass breaks easily | 1 | 14 |
+| Neodymium magnet, disc 5 × 3 mm ([JustKraft](https://justkraft.com/product/5mm-round-neodymium-magnet---3mm-thick---powerful-rare-earth-n35-disc-magnet---1-piece-nm5x3)) | 2 | 10 |
+| Resistors 470 kΩ and 1 kΩ, capacitor 10 nF | 1 each | 10 (est.) |
+| **Printing and assembly** | | **800 (est.)** |
+| ASA filament, about 380 g, at ₹850 to ₹1,100 a kg, and PETG, about 12 g | | 400 |
+| Stainless steel rod, 2 mm, cut to 44 mm. Stainless screws: M3 × 20 mm (2), M2.5 × 10 mm (about 20), four of them countersunk, M4 × 20 mm countersunk with nuts (4), and an M4 × 50 mm bolt with a locking nut | | 200 |
+| Two-wire cable, about 40 cm; cable ties; neutral-cure silicone; epoxy; foam tape; thin wire; heat-shrink | | 200 |
+
+A 1 inch steel pipe (33.7 mm outside) for the pole is extra.
+
+## Printing
+
+The STL files in [`hardware/stl`](hardware/stl) are already turned the right way up, and by our check none needs supports. The four `all_printed_parts` 3MF files in [`hardware`](hardware) are ready-arranged plates. [The STEP file](hardware/rain_gauge.step) is there for changes in CAD, and [`hardware/source`](hardware/source) has the design in text form.
+
+| File | Copies | Material | |
+|---|---|---|---|
+| `funnel` | 1 | ASA | Prints rim down. Smooth the slope if water hangs on it |
+| `rain_unit_base` | 1 | ASA | Carries the bucket, the switch and the drains |
+| `carrier_plate` | 1 | ASA | About 225 mm long. Needs a 256 mm bed, or lay it diagonally on a 220 mm one |
+| `pole_socket` | 1 | ASA | For a pole. 6 walls, 60% infill |
+| `foot_print_3` | 3 | ASA | For a flat place, instead of the pole socket. Print solid |
+| `case_base`, `tray`, `hood`, `sunshade`, `wire_sleeve` | 1 each | ASA | The solar case, shared with other sensors |
+| `spacer_print_4` | 4 | ASA | Print solid |
+| `tipping_bucket`, `leaf_guard` | 1 each | PETG | Print solid |
+
+Use a 0.4 mm nozzle, 0.2 mm layers, 4 walls and 30% infill, or 40% for the carrier plate. ASA stands the sun. The plates include both the pole socket and the feet, so remove the ones that you do not need.
+
+## Wiring
+
+The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
+
+![Wiring diagram with every part named](docs/images/wiring.png)
+
+| From | To |
+|---|---|
+| Panel + | Heat switch, first leg |
+| Heat switch, second leg | 1N5819, plain end |
+| Heat switch, second leg | 1N4733A zener, striped end |
+| 1N5819, striped end | XIAO 5V |
+| 1N4733A zener, plain end | GND |
+| Panel − | GND |
+| Battery +, through the plug | XIAO BAT+ pad |
+| Battery −, through the plug | XIAO BAT− pad |
+| 470 kΩ | Between 3V3 and D6 |
+| 10 nF | Between D6 and GND |
+| 1 kΩ | Between D6 and the reed switch's first wire |
+| Reed switch's second wire | GND |
+
+The reed switch works either way round. The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
+
+## Loading the firmware
+
+The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
+
+1. In Preferences, add this board address: `https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json`
+2. In Boards Manager, install **Seeed nRF52 Boards**. In Library Manager, install **RadioLib 8.0.0**.
+3. Change the 16 numbers of `LINK_KEY` in [`config.h`](firmware/rain_gauge/config.h) to the ones in your receiver. The key in this repository is public, so anybody could pose as your sensor with it. Do not publish yours. This prints a new one, if you have Python:
+   ```sh
+   python3 -c "import secrets; print(', '.join('0x%02X' % b for b in secrets.token_bytes(16)))"
+   ```
+4. Open `firmware/rain_gauge`, choose **Seeed XIAO nRF52840**, and upload. If the port does not appear, press the reset button twice quickly.
+
+**Test it on the table:** tip the bucket by hand ten times, about once a second. The next report should show 2.0 mm of rain. If it stays at 0, check that the switch opens and closes as the bucket tips.
+
+## Assembly
+
+**The rain part**
+
+1. Clear the axle hole of the bucket until the 2 mm rod can be pushed through it and stays tight. The rod must turn freely in the wider holes of the two posts.
+2. Glue one magnet into each end of the bucket with epoxy, level with the plastic, and let it set.
+3. Solder the cable to the reed switch. Hold the wire with pliers between the glass and any bend, because the glass cracks easily. Insulate both ends.
+4. Hold the bucket between the posts and push the rod through all three.
+5. Slide the switch into its block from the outer end, with the cable going down through the floor. Measure with a multimeter: it must be **closed with the bucket down on that side and open on the other**. Shift the switch until it is, and only then seal the block and the cable's hole with silicone.
+6. Turn the two M3 × 20 mm screws in from below until the bucket rests at about 20° on both sides. Calibration sets them finally.
+7. Fix the funnel to the base with three M2.5 screws and press in the leaf guard. If the guard is too tight, scrape its three thin ribs.
+
+**The case**
+
+8. Tape the battery to the case base with the heat switch touching it, then screw the tray over them. Strap both boards to the tray and finish the wiring. Stick the LoRa antenna flat inside the hood's long wall.
+9. Screw the sunshade to the hood through the spacers, bond in the panel, and seal its edge, the wire sleeve and the screws with silicone.
+
+**Together**
+
+10. **For a pole**, bolt the pole socket under the carrier plate with the four countersunk M4 bolts first: the units cover them later. **For a flat place**, screw it down through the three ears with a foot under each.
+11. Screw the rain part and the case base to the plate from below, with four M2.5 × 10 mm screws each.
+12. Lead the switch's cable down through the plate, tie it to the two slots so that it hangs in a small loop, and take it up through the hole under the case. Rain then drips off the loop. Seal the case's hole with silicone.
+13. Plug in the battery and close the hood with four M2.5 × 10 mm screws.
+14. Drill the pipe 4.5 mm for the M4 bolt that goes through the pole socket, so that the gauge can neither turn nor lift off.
+
+## Where to put it
+
+- **Open sky.** Keep it away from walls, trees and roofs by at least twice their height, and better four times. [Campbell Scientific's manual](https://s.campbellsci.com/documents/ca/manuals/arg100_man.pdf) for a similar gauge gives twice as a rule of thumb. A roof or a balcony gives wrong readings.
+- **Level.** Put a spirit level across the funnel's rim, both ways. A tilted gauge tips too early on one side.
+- **Panel toward the midday sun**, funnel behind it. In India that means the panel to the south, and then the funnel hardly shades it.
+- **Firm.** A pole that shakes can tip the bucket without rain.
+- **Clear of splashes**, with the rim at least 30 cm above the ground, and away from sprinklers.
+
+Look into the funnel once a month and after storms. A blocked funnel looks like dry weather.
+
+## Calibration
+
+Every printed bucket is a little different, so do this once, before you trust the numbers.
+
+1. Level the gauge and note `rain_mm`.
+2. Let **500 ml** of water run slowly into the funnel, over 30 minutes or more. A bottle with a pinhole does it. Weigh the water if you can: 500 g is 500 ml.
+3. Note `rain_mm` again after the next report. 500 ml on this funnel is **44.2 mm** of rain.
+4. New `rain_um_per_tip` = old value × 44.2 ÷ the millimetres it showed. For example, 200 × 44.2 ÷ 42.9 = 206.
+
+If it is off by more than about a fifth, turn the stop screws. Further in means less water for a tip. By our calculation one full turn of both screws changes it by roughly a tenth. Keep both sides alike, then calibrate again. The setting also changes the total that is already counted.
+
+Later, 100 ml poured slowly should show about 8.8 mm. If it no longer does, clean the gauge.
+
+## Setting it up
+
+1. Set up the [LoRa Receiver](https://github.com/boodskap/lora-receiver) and open its web page. The gauge has its own card there.
+2. Open the card's settings and give it a name. These settings belong to the gauge:
+
+| Setting | At first | What it does |
+|---|---|---|
+| **Rain for one tip** (`rain_um_per_tip`) | 200 | Thousandths of a millimetre for each tip, 50 to 2000. See [Calibration](#calibration) |
+| **Time between readings** (`period_s`) | 600 s | How often it reports |
+
+It reports:
+
+| Name | Meaning |
+|---|---|
+| `rain_24h_mm` | Rain in the last 24 hours |
+| `rain_rate_mmh` | How hard it rains, in mm an hour, from the tips of about the last ten minutes |
+| `rain_mm` | All rain since the start |
+| `temperature_c` | Inside the case, **not the air**. The sun heats it |
+| `battery_mv`, `charging`, `battery_low` | Its battery |
+
+To be warned of heavy rain, set a limit for the rain rate or the 24 hours on the receiver. For rain by calendar day, take the difference of `rain_mm` from one day's end to the next.
+
+### Settings over USB
+
+Connect the sensor by USB and open the Arduino IDE's Serial Monitor at any speed, with line ending "New Line". Type `help` for the commands and `show` for the settings, for example `set rain_um_per_tip 206`. Close the Serial Monitor and the sensor starts again with them. The 24 hours then begin anew.
+
+## Using a LoRaWAN gateway
+
+You need a LoRaWAN gateway in range and a network server, such as The Things Stack or ChirpStack 4. The home receiver is not a LoRaWAN gateway. The firmware is set to India's IN865 band. For another country, change `LORAWAN_REGION` in `config.h`, and check that your antenna and the home receiver's frequency are allowed there.
+
+1. Connect the sensor by USB as [above](#settings-over-usb) and type `show` to see its DevEUI. Register it on your network server as an OTAA device, Class A, LoRaWAN 1.0.4 with regional parameters RP002-1.0.4, and then type:
+   ```
+   joineui 0000000000000000
+   appkey  <the 32 digits from the network server>
+   link lorawan
+   ```
+2. Paste [`lorawan/payload_formatter.js`](lorawan/payload_formatter.js) into the network server, for uplinks and downlinks. It gives the same names as the table above.
+3. To pass readings on to Boodskap, follow the LoRaWAN steps in your Boodskap Space.
+
+A sensor that has its keys can also be moved from the receiver's web page. If it cannot join in six tries, it comes back to the receiver by itself.
+
+Settings can be changed with a downlink on port 1. The gauge takes it after its next reading.
+
+| JSON, with the formatter | Bytes | What it does |
+|---|---|---|
+| `{"period_minutes": 15}` | `00 01 88 0E` | Minutes between readings, 1 to 720 |
+| `{"rain_um_per_tip": 206}` | `00 1C 9C 03` | 0.206 mm of rain for one tip |
+| `{"link": "receiver"}` | `02` | Go back to the home receiver |
+
+The gauge keeps within 30 seconds of sending a day, which is The Things Network's fair use limit. On a slow link it therefore reports less often than you asked.
+
+## Battery life
+
+**These are estimates. Nothing has been measured.** With the home receiver the gauge should use about 4 mAh a day. The closed switch adds up to 0.17 mAh a day, because about 7 µA flows through the 470 kΩ resistor while the bucket rests on that side. A 500 mAh cell would then last **roughly three months without any sun**. The panel should refill a day's use in well under an hour of good sun. LoRaWAN over a long distance uses more. Below 3.55 V it reports only once an hour.
+
+## Using the rain part elsewhere
+
+The funnel, bucket and base form a unit of their own, meant to go on a weather station too. It needs only two wires and four M2.5 screws from below, in a rectangle of 30 × 32 mm, which is the same pattern as the solar case. Leave the drains and the two stop screws open below, as the windows in the carrier plate do. In the program, [`rain_math.h`](firmware/rain_gauge/rain_math.h) does all the counting and uses no Arduino code.
+
+## Limits and cautions
+
+- **Not for official records, insurance claims or flood warnings.** Reports can get lost, and a gauge can block just when it matters.
+- **Heavy rain reads low.** Water that runs in while the bucket tips is not counted. Wind also carries drops past any gauge that stands above the ground.
+- **Light rain comes late or not at all.** The first 0.2 mm only shows when the bucket tips, and drizzle can dry in the funnel.
+- **Rain only.** Snow and hail are not measured properly.
+- **Wind strength is only a calculation.** A computer check with wind of 180 km/h, with an allowance for hot plastic, gave the carrier plate an estimated 2.6 times the strength it needs. A poor print could still break in that wind. The pole socket's check was only rough, and the screws, the pole and shaking were not checked. Do not put the gauge where it could fall on somebody.
+- **Lightning.** A metal pole in an open place can attract it. Do not make it the highest point near a house, and stay away from it in a storm.
+- **Magnets are dangerous if swallowed.** Keep them away from children.
+- **Battery.** Do not use a swollen, dented or unprotected cell. The heat switch acts only on solar charging, not on USB charging.
+- **The total** is saved every 6 hours and before a restart by USB. If the battery runs flat, up to 6 hours of the count can be lost.
+- **The case** sheds rain but is not sealed against standing water.
+- **Privacy.** Readings to the home receiver are signed, so they cannot be forged without your key, but anybody in range can read them. LoRaWAN encrypts them.
+- **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules.
+
+## To make this a product
+
+This design is free to take and improve. What we would do next:
+
+**Test what is untested**
+
+- The volume of a tip on both sides, with several printed buckets, at rates from drizzle to 200 mm an hour.
+- The friction of the axle, and whether dust, algae or insects stop it after a monsoon.
+- Whether the magnet works the switch every time, hot and cold, and never twice.
+- A season beside a calibrated reference gauge.
+- Radio range, battery life, rain tightness, sun and wind on real units.
+
+**Improve**
+
+- Mould the bucket and give it proper bearings. Printed layers hold drops and differ from piece to piece.
+- Use a wider funnel with a sharp metal rim. Many professional gauges catch 200 cm² or more.
+- Correct the loss in heavy rain in the program, from a measured curve.
+- Notice a blocked funnel, and add a bubble level and a bird guard.
+- Replace the hand wiring with one circuit board, and seal the case with a gasket and a vent.
+- Give every unit its own radio key at the factory.
+
+**Standards and approvals to look at** (named as a starting point, we have not checked the design against them)
+
+- Rain measurement: WMO Guide No. 8, IS 5225 for rain gauges in India (check its current status), and EN 17277, which sorts rain intensity instruments into classes.
+- Radio: equipment type approval (WPC ETA) in India, CE under the Radio Equipment Directive in Europe, FCC in the United States.
+- Battery: IEC 62133-2 (IS 16046 in India) and UN 38.3 for transport.
+- Case: IEC 60529 for the IP rating.
+
+## In this repository
+
+| Folder | What is in it |
+|---|---|
+| [`firmware/rain_gauge`](firmware/rain_gauge) | The program. `rain_gauge.ino` and `rain_math.h` are about rain. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
+| [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
+| [`hardware`](hardware) | STL, 3MF and STEP files, and the design's source |
+| [`docs`](docs) | Wiring diagram and pictures |
+| [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
+
+## License
+
+[MIT](LICENSE). The program uses [RadioLib](https://github.com/jgromes/RadioLib), which has the MIT license too.

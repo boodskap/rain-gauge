@@ -1,0 +1,13 @@
+partdown 3
+part "Foot for a flat place" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#c9c4b6"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "PETG"
+  // why: leaves room below the plate for the drains, the cable and the stop screws
+  param height = 15 mm in 12..40 mm "Height"
+  sketch plan on xy { ring = circle(d: 15 mm) - circle(d: 4.8 mm) }
+  body = extrude(plan, height)
+  frame head = place(body.top, at: [0, 0])
+  frame print_bed = place(body.bottom, at: [5 mm, 0])
+}
