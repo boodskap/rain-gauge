@@ -137,7 +137,7 @@ The program loads from the Arduino IDE over USB-C. **Fit the antenna before you 
 11. Screw the sunshade to the hood through the spacers with the four countersunk screws, lead the panel's wires through the wire sleeve, bond in the panel, and seal its edge, the sleeve and the screws with silicone. Stick the LoRa antenna flat inside the hood's long wall.
 12. Strap both boards to the tray and solder everything in the [wiring table](#wiring), with the switch's cable, the panel's wires and the board's half of the battery plug. If the cell needs a different plug, change it away from the case, **one wire at a time**, so that the two bare ends can never touch.
 13. Only now tape the battery to the case base, with the heat switch touching it and the plug still open. Screw the tray over them with the three **M2.5 × 14 mm** screws. Shorter ones barely grip, and the boards could then shift onto the battery.
-14. Seal the hole under the case with silicone. Plug in the battery and close the hood with four M2.5 × 10 mm screws.
+14. Seal the hole under the case with silicone. **Check the battery's plus and minus with a multimeter before you plug it in**: the cell's plus must meet the wire that goes to BAT+. JST plugs are sold with either wire order, so do not trust the colours. Then plug it in and close the hood with four M2.5 × 10 mm screws.
 15. On a pole, drill the pipe 4.5 mm for the M4 bolt that goes through the pole socket, so that the gauge can neither turn nor lift off.
 
 ## Where to put it
