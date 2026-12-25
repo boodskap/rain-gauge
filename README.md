@@ -58,7 +58,7 @@ The electronics cost about **₹2,010**, plus about ₹800 for printing and asse
 | Resistors 470 kΩ and 1 kΩ, capacitor 10 nF | 1 each | 10 (est.) |
 | **Printing and assembly** | | **800 (est.)** |
 | ASA filament, about 380 g, at ₹850 to ₹1,100 a kg, and PETG, about 12 g | | 400 |
-| Stainless steel rod, 2 mm, cut to 44 mm. Stainless screws: M3 × 20 mm (2), M2.5 × 10 mm (about 20), four of them countersunk, M4 × 20 mm countersunk with nuts (4), and an M4 × 50 mm bolt with a locking nut | | 200 |
+| Stainless steel rod, 2 mm, cut to 44 mm. Stainless screws: M3 × 20 mm (2), M2.5 × 10 mm (about 20), four of them countersunk, M2.5 × 14 mm (3), M4 × 20 mm countersunk with nuts (4), and an M4 × 50 mm bolt with a locking nut | | 200 |
 | Two-wire cable, about 40 cm; cable ties; neutral-cure silicone; epoxy; foam tape; thin wire; heat-shrink | | 200 |
 
 A 1 inch steel pipe (33.7 mm outside) for the pole is extra.
@@ -129,18 +129,16 @@ The program loads from the Arduino IDE over USB-C. **Fit the antenna before you 
 6. Turn the two M3 × 20 mm screws in from below until the bucket rests at about 20° on both sides. Calibration sets them finally.
 7. Fix the funnel to the base with three M2.5 screws and press in the leaf guard. If the guard is too tight, scrape its three thin ribs.
 
-**The case**
+**Plate and case.** Finish all soldering before the battery goes into the case.
 
-8. Tape the battery to the case base with the heat switch touching it, then screw the tray over them. Strap both boards to the tray and finish the wiring. Stick the LoRa antenna flat inside the hood's long wall.
-9. Screw the sunshade to the hood through the spacers, bond in the panel, and seal its edge, the wire sleeve and the screws with silicone.
-
-**Together**
-
-10. **For a pole**, bolt the pole socket under the carrier plate with the four countersunk M4 bolts first: the units cover them later. **For a flat place**, screw it down through the three ears with a foot under each.
-11. Screw the rain part and the case base to the plate from below, with four M2.5 × 10 mm screws each.
-12. Lead the switch's cable down through the plate, tie it to the two slots so that it hangs in a small loop, and take it up through the hole under the case. Rain then drips off the loop. Seal the case's hole with silicone.
-13. Plug in the battery and close the hood with four M2.5 × 10 mm screws.
-14. Drill the pipe 4.5 mm for the M4 bolt that goes through the pole socket, so that the gauge can neither turn nor lift off.
+8. **For a pole**, bolt the pole socket under the carrier plate with the four countersunk M4 bolts first: the units cover them later. **For a flat place**, screw the plate down at the end, through its three ears with a foot under each.
+9. Screw the rain part and the empty case base to the plate from below, with four M2.5 × 10 mm screws each.
+10. Lead the switch's cable down through the plate, tie it to the two slots so that it hangs in a small loop, and take it up through the hole under the case. Rain then drips off the loop.
+11. Screw the sunshade to the hood through the spacers with the four countersunk screws, lead the panel's wires through the wire sleeve, bond in the panel, and seal its edge, the sleeve and the screws with silicone. Stick the LoRa antenna flat inside the hood's long wall.
+12. Strap both boards to the tray and solder everything in the [wiring table](#wiring), with the switch's cable, the panel's wires and the board's half of the battery plug. If the cell needs a different plug, change it away from the case, **one wire at a time**, so that the two bare ends can never touch.
+13. Only now tape the battery to the case base, with the heat switch touching it and the plug still open. Screw the tray over them with the three **M2.5 × 14 mm** screws. Shorter ones barely grip, and the boards could then shift onto the battery.
+14. Seal the hole under the case with silicone. Plug in the battery and close the hood with four M2.5 × 10 mm screws.
+15. On a pole, drill the pipe 4.5 mm for the M4 bolt that goes through the pole socket, so that the gauge can neither turn nor lift off.
 
 ## Where to put it
 
