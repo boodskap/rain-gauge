@@ -28,7 +28,8 @@ part "Pole socket" {
   cross_bolt = cut(cross_plan)
   // Room for the switch's cable
   sketch notch_plan on flange.bottom { notch = slot(from: [25.6 mm, 7 mm], to: [34 mm, 7 mm], width: 8 mm) + slot(from: [25.6 mm, -7 mm], to: [34 mm, -7 mm], width: 8 mm) }
-  notch = cut(notch_plan, depth: 6 mm)
+  // why: right through the slope too, or a paper-thin edge is left over the notch
+  notch = cut(notch_plan, depth: 10.5 mm)
   frame seat = place(flange.bottom, at: [0, 0], x: [1, 0, 0])
   frame pipe_end = place(bore.floor, at: [0, 0])
   frame print_bed = place(flange.bottom, at: [0, 0])

@@ -37,7 +37,7 @@ flowchart LR
 
 ![Exploded view of the rain gauge with every part named](docs/images/exploded.png)
 
-The pictures are drawn from the 3D model. Small details on the bought boards are simplified, and wires and small screws are left out. The three feet for a flat place are not shown.
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified, and wires and small screws are left out. The five feet for a flat place are not shown.
 
 ## How it works
 
@@ -65,8 +65,8 @@ The electronics cost about **₹2,010**, plus about ₹800 for printing and asse
 | Neodymium magnet, disc 5 × 3 mm ([JustKraft](https://justkraft.com/product/5mm-round-neodymium-magnet---3mm-thick---powerful-rare-earth-n35-disc-magnet---1-piece-nm5x3)) | 2 | 10 |
 | Resistors 470 kΩ and 1 kΩ, capacitor 10 nF | 1 each | 10 (est.) |
 | **Printing and assembly** | | **800 (est.)** |
-| ASA filament, about 380 g, at ₹850 to ₹1,100 a kg, and PETG, about 12 g | | 400 |
-| Stainless steel rod, 2 mm, cut to 44 mm. Stainless screws: M3 × 20 mm (2), self-tapping M2.5 × 10 mm (15) and M2.5 × 14 mm (3), M2.5 × 12 mm countersunk with plain nuts (4), M4 × 20 mm countersunk with nuts (4), and an M4 × 50 mm bolt with a locking nut | | 200 |
+| ASA filament, about 390 g, at ₹850 to ₹1,100 a kg, and PETG, about 12 g | | 400 |
+| Stainless steel rod, 2 mm, cut to 44 mm. Stainless screws: M3 × 20 mm (2), self-tapping M2.5 × 10 mm (15) and M2.5 × 14 mm (3), M2.5 × 12 mm countersunk with plain nuts (4), M4 × 20 mm countersunk with nuts (4), and an M4 × 50 mm bolt with a locking nut. For a flat place instead of a pole, five 4 mm screws about 40 mm long | | 200 |
 | Two-wire cable, about 40 cm; cable ties; neutral-cure silicone; epoxy; foam tape; thin wire; heat-shrink | | 200 |
 
 A 1 inch steel pipe (33.7 mm outside) for the pole is extra.
@@ -79,9 +79,9 @@ The STL files in [`hardware/stl`](hardware/stl) are already turned the right way
 |---|---|---|---|
 | `funnel` | 1 | ASA | Prints rim down. Smooth the slope if water hangs on it |
 | `rain_unit_base` | 1 | ASA | Carries the bucket, the switch and the drains |
-| `carrier_plate` | 1 | ASA | About 225 mm long. Needs a 256 mm bed, or lay it diagonally on a 220 mm one |
+| `carrier_plate` | 1 | ASA | About 226 mm long. Needs a 256 mm bed, or lay it diagonally on a 220 mm one |
 | `pole_socket` | 1 | ASA | For a pole. 6 walls, 60% infill |
-| `foot_print_3` | 3 | ASA | For a flat place, instead of the pole socket. Print solid |
+| `foot_print_5` | 5 | ASA | For a flat place, instead of the pole socket. Print solid |
 | `case_base`, `tray`, `hood`, `sunshade`, `wire_sleeve` | 1 each | ASA | The solar case, shared with other sensors |
 | `spacer_print_4` | 4 | ASA | Print solid |
 | `tipping_bucket`, `leaf_guard` | 1 each | PETG | Print solid |
@@ -139,7 +139,7 @@ The program loads from the Arduino IDE over USB-C. **Fit the antenna before you 
 
 **Plate and case.** Finish all soldering before the battery goes into the case.
 
-8. **For a pole**, bolt the pole socket under the carrier plate with the four countersunk M4 bolts first: the units cover them later. **For a flat place**, screw the plate down at the end, through its three ears with a foot under each.
+8. **For a pole**, bolt the pole socket under the carrier plate with the four countersunk M4 bolts first: the units cover them later. **For a flat place**, screw the plate down at the end, through **all five** ears with a foot under each. With only the three behind the funnel, the plate failed our strength check.
 9. Screw the rain part and the empty case base to the plate from below, with four M2.5 × 10 mm screws each.
 10. Lead the switch's cable down through the plate, tie it to the two slots so that it hangs in a small loop, and take it up through the hole under the case. Rain then drips off the loop.
 11. Screw the sunshade to the hood through the spacers with the four countersunk M2.5 × 12 mm screws and plain nuts, nuts inside the hood (a locking nut is taller and could touch the radio), lead the panel's wires through the wire sleeve, bond in the panel, and seal its edge, the sleeve and the screws with silicone. Stick the LoRa antenna flat inside the hood's long wall.
@@ -236,7 +236,7 @@ The funnel, bucket and base form a unit of their own, meant to go on a weather s
 - **Heavy rain reads low.** Water that runs in while the bucket tips is not counted. Wind also carries drops past any gauge that stands above the ground.
 - **Light rain comes late or not at all.** The first 0.2 mm only shows when the bucket tips, and drizzle can dry in the funnel.
 - **Rain only.** Snow and hail are not measured properly.
-- **Wind strength is only a calculation.** A computer check with wind of 180 km/h, with an allowance for hot plastic, gave the carrier plate an estimated 2.6 times the strength it needs. A poor print could still break in that wind. The pole socket's check was only rough, and the screws, the pole and shaking were not checked. Do not put the gauge where it could fall on somebody.
+- **Strength is only calculated, not tested.** A computer check of wind at 180 km/h on plastic at 60 °C estimated 2.4 times the strength needed for the carrier plate on a pole, 2.1 for the pole socket and 4.4 for the plate on its five feet. Under the gauge's own weight for ten years at that heat, the lowest estimate was 3.1. These figures are for a good print: a poor one could break in that wind. The screws, the pole and shaking were not checked. Do not put the gauge where it could fall on somebody.
 - **Lightning.** A metal pole in an open place can attract it. Do not make it the highest point near a house, and stay away from it in a storm.
 - **Magnets are dangerous if swallowed.** Keep them away from children.
 - **Battery.** Do not use a swollen, dented or unprotected cell. The heat switch acts only on solar charging, not on USB charging.

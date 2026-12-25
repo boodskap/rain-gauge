@@ -22,7 +22,7 @@ assembly "Solar rain gauge" {
   use heat_switch = part("heat_switch.part")
   use radio = part("radio.part")
   use panel = part("panel.part")
-  use feet = part("foot.part", copies: 3)
+  use feet = part("foot.part", copies: 5)
 
   // Rain unit: works alone too, and mounts by the standard four screws
   joint rain_on = fixed(carrier.rain_seat, rain_base.home, same_way: true)
@@ -53,9 +53,11 @@ assembly "Solar rain gauge" {
   joint switch_in = fixed(base.home, heat_switch.foot, offset_a: place(origin: [21.9 mm, 0, 9.75 mm], z: [0, 0, 1]))
   joint radio_in = fixed(base.home, radio.foot, offset_a: place(origin: [21.5 mm, 0, 17.35 mm], z: [0, 0, 1]))
 
-  // The other way to mount it: three feet in place of the socket, shown beside
+  // The other way to mount it: five feet in place of the socket, shown beside
   frame feet_at = place(origin: [90 mm, -60 mm, 0], z: [0, 0, 1])
   joint feet_beside = fixed(feet_at, feet[0].head, same_way: true)
   joint feet_b = fixed(feet_at, feet[1].head, same_way: true, offset_a: place(origin: [0, -22 mm, 0], z: [0, 0, 1]))
   joint feet_c = fixed(feet_at, feet[2].head, same_way: true, offset_a: place(origin: [0, -44 mm, 0], z: [0, 0, 1]))
+  joint feet_d = fixed(feet_at, feet[3].head, same_way: true, offset_a: place(origin: [0, -66 mm, 0], z: [0, 0, 1]))
+  joint feet_e = fixed(feet_at, feet[4].head, same_way: true, offset_a: place(origin: [0, -88 mm, 0], z: [0, 0, 1]))
 }
