@@ -29,7 +29,7 @@ flowchart LR
 
 ## Contents
 
-[How it fits together](#how-it-fits-together) · [How it works](#how-it-works) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Where to put it](#where-to-put-it) · [Calibration](#calibration) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery-life) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+[How it fits together](#how-it-fits-together) · [How it works](#how-it-works) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Where to put it](#where-to-put-it) · [Calibration](#calibration) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery-life) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
 
 ## How it fits together
 
@@ -111,6 +111,50 @@ The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 
 The reed switch works either way round. The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
 
+## Circuit board
+
+You can build the gauge with the hand wiring above, or with this board, which replaces it.
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The radio boards are the same bought ones, and the program does not change. The pictures of them are simplified. The board adds two things to the wiring: a transistor that protects the XIAO from a reversed battery, and two small capacitors at the radio's supply.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+**Files.** [`hardware/pcb`](hardware/pcb) has the KiCad 9 project. Its [`fabrication`](hardware/pcb/fabrication) folder has the [Gerber files](hardware/pcb/fabrication/rain_gauge_gerbers.zip), the [parts list](hardware/pcb/fabrication/rain_gauge_parts_list.csv), the placement file, the [schematic](hardware/pcb/fabrication/rain_gauge_schematic.pdf) and the [assembly drawing](hardware/pcb/fabrication/rain_gauge_assembly_drawing.pdf).
+
+**Ordering.** 2 layers, 1.6 mm, lead-free finish. The board maker can fit the small parts, or you solder them by hand. Shop part numbers are left empty, so choose them yourself and look at the maker's preview for each part's direction. We have no price for the board yet, and it is not in the cost above.
+
+**Measure first.** The height of the LoRa board's sockets and the thickness of both radio boards are our estimates. Measure your kit before you order.
+
+| Plug on the board | Type | For |
+|---|---|---|
+| `BATTERY` | JST PH, 2 pins | The battery, + and − as marked |
+| `SOLAR` | JST XH, 2 pins | The solar panel, + and − as marked |
+| `HEAT SW` | JST XH, 3 pins | The heat switch on the two outer pins, either way round |
+| `RAIN` | JST XH, 4 pins | The reed switch on the two outer pins, `SW` and `G`, either way round |
+
+**Building the board**
+
+1. Solder the small parts, then the four sockets.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Plus and minus are marked on the XIAO and on the board. Put the XIAO on with the wires through the two inner holes. Check that they touch nothing else, then solder its 14 pins and the two wires.
+3. Solder two 1 × 7 pin rows for the LoRa board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. **Cut every pin under the board to 2 mm or less.** Two of them end close above the tray's steel screws.
+5. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+6. First power it from USB only, without the battery, and load the program.
+
+**In the case.** Follow the [assembly](#assembly), with these changes:
+
+- In step 12, put plugs on the cables instead of soldering them to the boards. Finish this before the battery goes into the case.
+- After step 13, **stick insulating (Kapton) tape over the heads of the tray's three screws**. Lay the board on 2.5 mm foam tape that does not conduct, and bring the cables up through the tray's opening beside it.
+- In step 14, put the soft foam pad on the flat top of the LoRa board, between its two rows of pin tips and at the end away from its button. About 10 × 12 mm and 7 mm thick should fit: the gap to the hood's roof is 5.7 mm in the 3D model. Measure yours, and take foam that is 1 to 1.5 mm thicker. The closed hood then holds the board down. Do not use a cable tie, because it would press on the battery's space.
+- Connect the battery without USB.
+
+The board needs the hood that is in this repository now. It is 3 mm taller than in the first version.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
@@ -143,9 +187,9 @@ The program loads from the Arduino IDE over USB-C. **Fit the antenna before you 
 9. Screw the rain part and the empty case base to the plate from below, with four M2.5 × 10 mm screws each.
 10. Lead the switch's cable down through the plate, tie it to the two slots so that it hangs in a small loop, and take it up through the hole under the case. Rain then drips off the loop.
 11. Screw the sunshade to the hood through the spacers with the four countersunk M2.5 × 12 mm screws and plain nuts, nuts inside the hood (a locking nut is taller and could touch the radio), lead the panel's wires through the wire sleeve, bond in the panel, and seal its edge, the sleeve and the screws with silicone. Stick the LoRa antenna flat inside the hood's long wall.
-12. Strap both boards to the tray and solder everything in the [wiring table](#wiring), with the switch's cable, the panel's wires and the board's half of the battery plug. If the cell needs a different plug, change it away from the case, **one wire at a time**, so that the two bare ends can never touch.
+12. Fix both boards to the tray with foam tape that does not conduct, and solder everything in the [wiring table](#wiring), with the switch's cable, the panel's wires and the board's half of the battery plug. If the cell needs a different plug, change it away from the case, **one wire at a time**, so that the two bare ends can never touch.
 13. Only now tape the battery to the case base, with the heat switch touching it and the plug still open. Screw the tray over them with the three **M2.5 × 14 mm** screws. Shorter ones barely grip, and the boards could then shift onto the battery.
-14. Seal the hole under the case with silicone. **Check the battery's plus and minus with a multimeter before you plug it in**: the cell's plus must meet the wire that goes to BAT+. JST plugs are sold with either wire order, so do not trust the colours. Then plug it in and close the hood with four M2.5 × 10 mm screws.
+14. Seal the hole under the case with silicone. Put a pad of soft foam on top of the boards, so that the closed hood lightly holds them down. **Check the battery's plus and minus with a multimeter before you plug it in**: the cell's plus must meet the wire that goes to BAT+. JST plugs are sold with either wire order, so do not trust the colours. Then plug it in and close the hood with four M2.5 × 10 mm screws.
 15. On a pole, drill the pipe 4.5 mm for the M4 bolt that goes through the pole socket, so that the gauge can neither turn nor lift off.
 
 ## Where to put it
@@ -263,7 +307,7 @@ This design is free to take and improve. What we would do next:
 - Use a wider funnel with a sharp metal rim. Many professional gauges catch 200 cm² or more.
 - Correct the loss in heavy rain in the program, from a measured curve.
 - Notice a blocked funnel, and add a bubble level and a bird guard.
-- Replace the hand wiring with one circuit board, and seal the case with a gasket and a vent.
+- Put everything on one circuit board with its own certified radio module, in place of the two bought radio boards on [our board](#circuit-board). Seal the case with a gasket and a vent.
 - Give every unit its own radio key at the factory.
 
 **Standards and approvals to look at** (named as a starting point, we have not checked the design against them)
@@ -279,7 +323,7 @@ This design is free to take and improve. What we would do next:
 |---|---|
 | [`firmware/rain_gauge`](firmware/rain_gauge) | The program. `rain_gauge.ino` and `rain_math.h` are about rain. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the design's source |
+| [`hardware`](hardware) | STL, 3MF and STEP files, the design's source, and the [circuit board](hardware/pcb) |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 
