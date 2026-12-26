@@ -126,6 +126,8 @@ The radio boards are the same bought ones, and the program does not change. The 
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/rain_gauge_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 **Files.** [`hardware/pcb`](hardware/pcb) has the KiCad 9 project. Its [`fabrication`](hardware/pcb/fabrication) folder has the [Gerber files](hardware/pcb/fabrication/rain_gauge_gerbers.zip), the [parts list](hardware/pcb/fabrication/rain_gauge_parts_list.csv), the placement file, the [schematic](hardware/pcb/fabrication/rain_gauge_schematic.pdf) and the [assembly drawing](hardware/pcb/fabrication/rain_gauge_assembly_drawing.pdf).
 
 **Ordering.** 2 layers, 1.6 mm, lead-free finish. The board maker can fit the small parts, or you solder them by hand. Shop part numbers are left empty, so choose them yourself and look at the maker's preview for each part's direction. We have no price for the board yet, and it is not in the cost above.
