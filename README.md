@@ -4,6 +4,10 @@ A small solar rain gauge that you can print and build yourself. Rain runs throug
 
 ![The rain gauge: a tall round funnel beside a small case with a solar panel, both on one plate over a pole](docs/images/hero.png)
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is a proof of concept. The program compiles for the board and its arithmetic is tested on a computer, but nothing has been printed, wired, run on a real board or tried with water yet. Have someone qualified check the design and the wiring before you use it. Companies are welcome to take it further: see [To make this a product](#to-make-this-a-product).
 
@@ -115,9 +119,7 @@ The reed switch works either way round. The radio board uses D1 to D5 and D8 to 
 
 You can build the gauge with the hand wiring above, or with this board, which replaces it.
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#rain-gauge).
 
 The radio boards are the same bought ones, and the program does not change. The pictures of them are simplified. The board adds two things to the wiring: a transistor that protects the XIAO from a reversed battery, and two small capacitors at the radio's supply.
 
